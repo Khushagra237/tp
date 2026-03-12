@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Battle Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Lobby Screen -->
+        <div id="lobby" class="screen active">
+            <h1>🐍 SNAKE BATTLE ONLINE</h1>
+            <div class="lobby-options">
+                <div class="create-game">
+                    <h2>Create New Game</h2>
+                    <input type="text" id="createName" placeholder="Your Name" maxlength="20">
+                    <button onclick="createGame()">Create Room</button>
+                </div>
+                <div class="or-divider">OR</div>
+                <div class="join-game">
+                    <h2>Join Game</h2>
+                    <input type="text" id="joinName" placeholder="Your Name" maxlength="20">
+                    <input type="text" id="roomCode" placeholder="Room Code" maxlength="6">
+                    <button onclick="joinGame()">Join Room</button>
+                </div>
+            </div>
+            <div id="error-message" class="error"></div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game" class="screen">
+            <div class="game-header">
+                <div class="room-info">
+                    Room: <span id="roomCodeDisplay"></span>
+                </div>
+                <div class="scoreboard" id="scoreboard">
+                    <!-- Scoreboard will be populated by JS -->
+                </div>
+            </div>
+            
+            <div class="game-area">
+                <canvas id="gameCanvas"></canvas>
+                
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages"></div>
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" placeholder="Type a message..." maxlength="100">
+                        <button onclick="sendMessage()">Send</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="game-controls">
+                <button onclick="leaveGame()">Leave Game</button>
+                <div class="controls-info">
+                    Use arrow keys to move
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameOver" class="screen">
+            <h2>Game Over!</h2>
+            <div id="winnerInfo"></div>
+            <div class="final-scores" id="finalScores"></div>
+            <button onclick="backToLobby()">Play Again</button>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
